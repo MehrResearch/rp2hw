@@ -57,5 +57,13 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual((b.DREQ_SPI0_TX,b.DREQ_UART0_TX,b.DREQ_PWM_WRAP0,b.DREQ_I2C0_TX,b.DREQ_ADC),(24,28,32,44,48))
         self.assertEqual((b.DREQ_PIO2_TX0,b.DREQ_PIO2_RX3,b.DREQ_PWM_WRAP11,b.DREQ_XIP_QMITX),(16,23,43,50))
 
+    def test_descriptor_helpers_and_address_map(self):
+        u,p,d=load('util',True),load('pio',True),load('dma',False)
+        self.assertEqual((u.offset(p.PIO_REGS['FDEBUG']),u.offset(d.DMA_CHANNEL_FIELDS['TRANS_COUNT'])),(8,8))
+        self.assertEqual((u.mask(p.PIO_CTRL_FIELDS['CLKDIV_RESTART']),u.mask(d.DMA_CHANNEL_FIELDS['TRANS_COUNT'])),(0xf00,0xffffffff))
+        self.assertEqual(u.pack(p.PIO_CTRL_FIELDS,SM_ENABLE=1,CLKDIV_RESTART=2,NEXTPREV_SM_ENABLE=1),0x1000201)
+        with self.assertRaises(ValueError):u.pack(p.PIO_CTRL_FIELDS,SM_ENABLE=16)
+        self.assertEqual((load('addressmap',False).SRAM_END,load('addressmap',True).SRAM_END),(0x20042000,0x20082000))
+
 
 if __name__=='__main__':unittest.main()
