@@ -13,7 +13,7 @@
 #    limitations under the License.
 
 from uctypes import BF_POS, BF_LEN, BFUINT32, ARRAY, UINT32, struct
-from rp2040hw.util import RP2350
+from rp2hw.util import RP2350
 
 if RP2350:
     IO_BANK0_BASE   = 0x40028000

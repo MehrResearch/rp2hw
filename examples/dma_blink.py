@@ -1,8 +1,8 @@
 import machine
 import uctypes
 import time
-from rp2040hw.dma import *
-from rp2040hw import gpio
+from rp2hw.dma import *
+from rp2hw import gpio
 from array import array
 
 LED_PIN_NUM = 18       # GPIO pin for the LED

@@ -1,4 +1,4 @@
-from rp2040hw.util import RP2350
+from rp2hw.util import RP2350
 
 SRAM_BASE = 0x20000000
 SRAM_END = 0x20082000 if RP2350 else 0x20042000

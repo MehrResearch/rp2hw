@@ -11,11 +11,11 @@ def load(name,rp2350):
     for key,value in {'BF_POS':17,'BF_LEN':22,'BFUINT32':0x40000000,
                       'ARRAY':0x80000000,'UINT32':0x20000000}.items():setattr(uctypes,key,value)
     uctypes.struct=lambda address,fields: (address,fields)
-    util=types.ModuleType('rp2040hw.util');util.RP2350=rp2350
+    util=types.ModuleType('rp2hw.util');util.RP2350=rp2350
     machine=types.ModuleType('machine');machine.freq=lambda:150000000 if rp2350 else 125000000
     module=types.ModuleType('checked_'+name)
     module.const=lambda value:value
-    with patch.dict(sys.modules,{'uctypes':uctypes,'rp2040hw.util':util,'machine':machine}):
+    with patch.dict(sys.modules,{'uctypes':uctypes,'rp2hw.util':util,'machine':machine}):
         exec(compile((Path(__file__).parent.parent/(name+'.py')).read_text(),name+'.py','exec'),module.__dict__)
     return module
 

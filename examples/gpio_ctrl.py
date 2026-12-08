@@ -1,4 +1,4 @@
-from rp2040hw import gpio
+from rp2hw import gpio
 from machine import mem32, Pin
 from uctypes import addressof
 from time import sleep

@@ -13,7 +13,7 @@
 #    limitations under the License.
 
 from uctypes import BF_POS, BF_LEN, BFUINT32, ARRAY, UINT32, struct
-from rp2040hw.util import RP2350
+from rp2hw.util import RP2350
 from math import isfinite
 
 PIO_BASE = [0x50200000, 0x50300000]

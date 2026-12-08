@@ -1,8 +1,8 @@
 """Run after a reset on an otherwise idle RP2040/RP2350; no output pins used."""
 import uctypes,json,machine,rp2
-from rp2040hw.pio import pios,SM_FIELDS,clkdiv
-from rp2040hw.util import RP2350
-from rp2040hw import dma as bindings
+from rp2hw.pio import pios,SM_FIELDS,clkdiv
+from rp2hw.util import RP2350
+from rp2hw import dma as bindings
 
 assert uctypes.sizeof(SM_FIELDS)==24,uctypes.sizeof(SM_FIELDS)
 assert len(pios)==(3 if RP2350 else 2)

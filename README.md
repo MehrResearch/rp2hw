@@ -1,5 +1,8 @@
-# rp2040hw
+# rp2hw
 Low-level access to RP2040 hardware registers in MicroPython using uctypes
+
+Copy this folder to the board as `/lib/rp2hw` (e.g. `mpremote cp -r rp2hw :/lib/`). The package was called
+`rp2040hw` before; boards with the old `/lib/rp2040hw` folder need the new name.
 
 PIO and DMA select RP2040/RP2350 layouts using the running chip identity. In PIO,
 `SM[i].ADDR` and `SM[i].INSTR` are scalar registers (including all five PC bits),

@@ -13,7 +13,7 @@
 #    limitations under the License.
 
 from uctypes import BF_POS, BF_LEN, BFUINT32, ARRAY, UINT32, struct
-from rp2040hw.util import RP2350
+from rp2hw.util import RP2350
 
 DMA_BASE = const(0x50000000)
 NUM_DMA_CHANNELS = 16 if RP2350 else 12
